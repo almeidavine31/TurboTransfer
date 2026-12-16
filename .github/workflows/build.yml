@@ -1,0 +1,18 @@
+name: Gerar EXE Windows
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyinstaller
+      - run: pyinstaller --noconsole --onefile --name "TurboTransfer" TurboTransfer.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TurboTransfer-Windows
+          path: dist/TurboTransfer.exe
